@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#081120" />
+  <title>SEBI (AIF) Regulations, 2012 — Deep Master App (v2)</title>
+  <style>
+    :root {
+      --bg-main: #081120;
+      --bg-header: rgba(8, 17, 32, 0.94);
+      --bg-card: #111827;
+      --bg-card-elevated: #1e293b;
+      --bg-input: #172033;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.07), transparent 34%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-kicker {
+      display: inline-block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stats-pill .studied-count {
+      color: var(--green);
+    }
+
+    .stats-pill .star-count {
+      color: var(--amber);
+    }
+
+    .stats-pill .fc-count {
+      color: var(--purple);
+    }
+
+    .header-progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .header-progress-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chapter-select {
+      flex: 0 1 320px;
+      min-width: 185px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .chapter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .study-card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.15s ease;
+    }
+
+    .study-card.is-starred {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .study-card.is-mastered {
+      border-left: 3px solid var(--green);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .reg-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .mastered-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .star-btn,
+    .master-btn {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn {
+      font-size: 1.05rem;
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .master-btn.mastered {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .statutory-text {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .collapsible-body {
+      margin-top: 10px;
+    }
+
+    .collapsible-body.collapsed {
+      display: none;
+    }
+
+    .toggle-details-btn {
+      margin-top: 10px;
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-label {
+      margin: 12px 0 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    .detail-list li strong {
+      color: var(--text-primary);
+    }
+
+    .hinglish-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--teal-bg);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-left: 3.5px solid var(--teal);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+    }
+
+    .hinglish-box-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .cs-trap-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--amber);
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .cs-trap-box strong {
+      color: var(--amber);
+    }
+
+    /* Flashcards Mode */
+    .slide-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-top-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slide-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .flashcard-flip-stage {
+      perspective: 1100px;
+    }
+
+    .flashcard-inner {
+      transition: transform 0.35s ease;
+    }
+
+    .flashcard-recall-mask {
+      margin-top: 14px;
+      padding: 22px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card-elevated);
+      text-align: center;
+    }
+
+    .reveal-btn {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slide-nav-btn {
+      flex: 1;
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav-btn.primary {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Matrices */
+    .matrix-section-title {
+      margin: 18px 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .matrix-section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 740px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    /* Scenario Quiz */
+    .quiz-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .reset-btn {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .reset-btn.active-filter {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .reset-btn.danger:hover {
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .scenario-box {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-question {
+      margin: 10px 0 8px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 0.95rem; }
+      .study-card { padding: 13px; }
+      .card-title { font-size: 0.94rem; }
+      .stats-pill { font-size: 0.7rem; padding: 4px 10px; }
+      .chapter-select { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div>
+          <div class="module-kicker">MODULE 1 · SEBI (AIF) REGULATIONS, 2012 · DEEP MASTER v2</div>
+          <h1>SEBI (Alternative Investment Funds) Regulations, 2012 — Deep Master App (v2)</h1>
+          <div class="subtitle">Categories I, II &amp; III, Corpus &amp; Ticket Size, Sponsor Skin-in-the-Game, Angel Funds, SSF, CDMDF &amp; Governance • Easy Everyday Hinglish Examples</div>
+        </div>
+        <div class="stats-pill" id="statsPill">
+          <span class="studied-count">✓ 0/18 Reviewed</span>
+          <span>•</span>
+          <span class="star-count">★ 0 Starred</span>
+          <span>•</span>
+          <span class="fc-count">🗂️ 0/22 Mastered</span>
+          <span>•</span>
+          <span>MCQ 0/15</span>
+        </div>
+      </div>
+
+      <div class="header-progress-wrap">
+        <div class="header-progress-track">
+          <div class="header-progress-fill" id="headerProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="header-progress-label" id="headerProgressLabel">0% Reviewed</div>
+      </div>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search Category I/II/III, ₹20 Cr Corpus, ₹1 Cr Ticket, 2.5%/5% Sponsor, Angel Fund, SSF, CDMDF..."
+          aria-label="Search SEBI AIF regulations, thresholds, and Hinglish examples"
+        />
+        <select id="chapterSelect" class="chapter-select" aria-label="Filter by Chapter / Topic">
+          <option value="ALL">All Chapters (Ch. I–VI • 18 Cards)</option>
+          <option value="CH_I_II">Ch. I–II: Meaning, Categories, Registration &amp; PPM (Cards 1–4)</option>
+          <option value="CH_III_INV">Ch. III: Corpus, Sponsor Interest, Tenure &amp; Cat I/II/III Rules (Cards 5–11)</option>
+          <option value="CH_IIIA_IIIC">Ch. III-A to III-C: Angel Funds, SSF &amp; CDMDF (Cards 12–14)</option>
+          <option value="CH_IV_VI">Ch. IV–VI: Co-Investment, Valuation, Governance &amp; Inspection (Cards 15–18)</option>
+        </select>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Study Views">
+        <button type="button" class="tab-btn active" data-tab="CARDS">📚 Study Cards</button>
+        <button type="button" class="tab-btn" data-tab="STARRED">★ Starred</button>
+        <button type="button" class="tab-btn" data-tab="SLIDES">🗂️ Flashcards</button>
+        <button type="button" class="tab-btn" data-tab="MATRIX">📊 Matrices &amp; Timelines</button>
+        <button type="button" class="tab-btn" data-tab="QUIZ">🎯 Scenario MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sebi_aif_master_v2";
+
+      const defaultState = {
+        reviewedCards: [],
+        starredCards: [],
+        masteredFlashcards: [],
+        mcqScore: 0,
+        mcqAnswered: {},
+        collapsedCards: [],
+        unreviewedOnly: false,
+        slideIndex: 0,
+        slideRevealed: false,
+        shuffledOrder: null
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            reviewedCards: Array.isArray(parsed.reviewedCards) ? parsed.reviewedCards : [],
+            starredCards: Array.isArray(parsed.starredCards) ? parsed.starredCards : [],
+            masteredFlashcards: Array.isArray(parsed.masteredFlashcards) ? parsed.masteredFlashcards : [],
+            mcqScore: typeof parsed.mcqScore === "number" ? parsed.mcqScore : 0,
+            mcqAnswered: parsed.mcqAnswered && typeof parsed.mcqAnswered === "object" ? parsed.mcqAnswered : {},
+            collapsedCards: Array.isArray(parsed.collapsedCards) ? parsed.collapsedCards : [],
+            unreviewedOnly: Boolean(parsed.unreviewedOnly),
+            slideIndex: typeof parsed.slideIndex === "number" ? parsed.slideIndex : 0,
+            slideRevealed: Boolean(parsed.slideRevealed),
+            shuffledOrder: Array.isArray(parsed.shuffledOrder) ? parsed.shuffledOrder : null
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      let state = loadState();
+      let activeTab = "CARDS";
+      let activeChapter = "ALL";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateHeaderStats();
+      }
+
+      /* =========================================================================
+         18 COMPREHENSIVE STUDY CARDS WITH EASY EVERYDAY HINGLISH EXAMPLES
+         ========================================================================= */
+      const cardsData = [
+        {
+          id: "aif-c1-definition",
+          chapter: "CH_I_II",
+          regBadge: "Ch. I | Reg. 2(1)(b) & Reg. 3",
+          chapterTag: "Chapter I • Definition of AIF & Statutory Exemptions",
+          title: "Meaning of Alternative Investment Fund (AIF), Legal Forms & Exempted Pools",
+          statutoryText:
+            "Regulation 2(1)(b) defines an AIF as any fund established or incorporated in India in the form of a trust, company, Limited Liability Partnership (LLP), or body corporate which is a privately pooled investment vehicle collecting funds from investors (Indian or foreign) for investing according to a defined investment policy.",
+          bullets: [
+            "<strong>4 Permitted Legal Forms:</strong> Trust (Indian Trusts Act, 1882 — most popular in India), Company (Companies Act, 2013), Limited Liability Partnership (LLP Act, 2008), or Body Corporate.",
+            "<strong>Privately Pooled Vehicle:</strong> Cannot solicit funds from the general public; raises capital strictly via private placement from sophisticated/high-net-worth investors.",
+            "<strong>Mandatory Registration [Reg. 3(1)]:</strong> No entity or person can act as an AIF unless it has obtained a Certificate of Registration from SEBI (existing VCFs continue under legacy rules until wound up, without raising fresh schemes).",
+            "<strong>Pools Expressly Excluded from 'AIF' Definition [Proviso to Reg. 2(1)(b)]:</strong> (i) Mutual Funds (SEBI MF Regulations); (ii) Collective Investment Schemes (SEBI CIS Regulations); (iii) Family Trusts set up for the benefit of 'relatives' as defined under the Companies Act, 2013; (iv) ESOP Trusts; (v) Employee Welfare Trusts / Gratuity Trusts; (vi) Holding Companies (Sec. 2(46) of Companies Act); (vii) Special Purpose Vehicles (SPVs) not established by fund managers (e.g., securitization SPVs); (viii) Funds managed by Securitization/Reconstruction Companies (ARCs) registered with RBI."
+          ],
+          hinglishExample:
+            "Aam Mutual Fund mein koi bhi ₹500 lagakar paisa daal sakta hai, lekin AIF ek VIP club jaisa hai—jahan kuch bade investors milkar ek private pool banate hain (Trust ya LLP ke roop mein) taaki startups, real estate, ya complex strategies mein paisa lagaya ja sake. Haan, agar ek family apne hi relatives ke liye Family Trust banaye ya company apna ESOP Trust banaye, toh uspe AIF ke rules nahi lagte!",
+          csTrap:
+            "Family Trusts set up strictly for 'relatives' under the Companies Act, 2013, ESOP Trusts, and Holding Companies are expressly EXCLUDED from the definition of AIF under Reg. 2(1)(b)!"
+        },
+        {
+          id: "aif-c2-categories",
+          chapter: "CH_I_II",
+          regBadge: "Ch. II | Reg. 3(4)(a), (b) & (c)",
+          chapterTag: "Chapter II • Three Categories of AIFs & Sub-Categories",
+          title: "Category I, Category II & Category III AIFs — Classification & Sub-Categories [Reg. 3(4)]",
+          statutoryText:
+            "Every AIF must seek registration in one of three specific categories under Regulation 3(4) based on its investment strategy, systemic risk profile, and economic/social impact.",
+          bullets: [
+            "<strong>Category I AIF [Reg. 3(4)(a)]:</strong> Invests in start-ups, early-stage ventures, social ventures, SMEs, infrastructure, or other sectors which the government/regulators consider socially or economically desirable (often receives regulatory/tax incentives). <strong>Sub-categories:</strong> Venture Capital Funds (including Angel Funds), SME Funds, Social Impact Funds, Infrastructure Funds, and Special Situation Funds (SSF).",
+            "<strong>Category II AIF [Reg. 3(4)(b)]:</strong> Residual category—AIFs which do NOT fall in Category I and Category III and which do NOT undertake leverage or borrowing other than to meet day-to-day operational requirements as permitted in these regulations (no special government concessions). <strong>Includes:</strong> Private Equity (PE) Funds, Debt Funds, Real Estate Funds, Pre-IPO Funds, and Fund of Funds (FoFs).",
+            "<strong>Category III AIF [Reg. 3(4)(c)]:</strong> Employs diverse or complex trading strategies and may employ <strong>leverage</strong> including through investment in listed or unlisted derivatives. <strong>Includes:</strong> Hedge Funds, PIPE (Private Investment in Public Equity) Funds, Long-Short Equity Funds, and Open-ended trading funds."
+          ],
+          hinglishExample:
+            "Teeno categories ko aise yaad rakho: Category I desh ki growth aur startups/infra mein paisa lagati hai (jaise Angel Fund ya Infrastructure Fund). Category II normal Private Equity aur Debt funds hain jo bina udhaar (leverage) ke unlisted companies ya real estate mein invest karte hain. Category III stock market ke fast players hain—jaise Hedge Funds—jo derivatives aur leverage use karke short-term trading strategies chalate hain!",
+          csTrap:
+            "Category II AIF is defined as a RESIDUAL category—any fund that is neither Category I nor Category III and does not use leverage (except temporary operational borrowing) falls under Category II (e.g., PE Funds & Debt Funds)!"
+        },
+        {
+          id: "aif-c3-registration-team",
+          chapter: "CH_I_II",
+          regBadge: "Ch. II | Reg. 4 to Reg. 9",
+          chapterTag: "Chapter II • Eligibility, Key Investment Team & Registration Process",
+          title: "Eligibility Criteria [Reg. 4], Key Investment Team Qualification & Certificate of Registration",
+          statutoryText:
+            "Regulation 4 sets out strict eligibility norms regarding constitutional documents, ban on public invitation, 'fit and proper' status, and qualified Key Investment Team experience.",
+          bullets: [
+            "<strong>Constitutional Documents & Ban on Public Invitation [Reg. 4(a)–(c)]:</strong> Memorandum of Association (company), Trust Deed (trust), or Partnership Deed (LLP) must permit carrying on the activity of an AIF and must <strong>prohibit making an invitation to the public</strong> to subscribe to its securities/units.",
+            "<strong>Key Investment Team Experience & Certification [Reg. 4(g)]:</strong> The Key Investment Team of the Manager must have: (a) <strong>At least 1 key personnel</strong> with relevant certification as specified by SEBI (NISM Series-XIX-C Alternative Investment Fund Managers Certification), AND (b) <strong>At least 1 key personnel</strong> with professional qualification in finance, accountancy, business management, commerce, economics, capital market, or banking (or CFA/CA/CS/CMA/MBA) with <strong>at least 5 years of experience</strong> in advising/managing pools of capital, fund/asset/wealth/portfolio management, or business of buying/selling/dealing in securities (both conditions can be satisfied by the same individual or two different individuals!).",
+            "<strong>Infrastructure & Fit-and-Proper [Reg. 4(e)–(f)]:</strong> Applicant, Sponsor, and Manager must be 'fit and proper persons' under Schedule II of SEBI (Intermediaries) Regulations, 2008, with adequate infrastructure and manpower.",
+            "<strong>Form A, In-Principle Approval & Change in Category [Reg. 6–7]:</strong> Application made in <strong>Form A</strong>; if Trust Deed/LLP Agreement is not yet registered, SEBI may grant <strong>in-principle approval</strong> valid for <strong>6 months</strong> to submit registered deed. Category cannot be changed without SEBI's prior approval (only permitted before making any investments under the fund)."
+          ],
+          hinglishExample:
+            "Agar tum ek AIF kholna chahte ho, toh Trust Deed ya LLP Agreement mein saaf likhna hoga ki aam public se paisa nahi maanga jaayega. Saath hi tumhari investment team mein kam se kam ek banda aisa hona chahiye jiske paas CA/CS/MBA/CFA jaisi degree ke saath fund/market ka 5 saal ka experience ho, aur NISM certification pass kiya ho [Reg. 4(g)]!",
+          csTrap:
+            "Under Reg. 4(g), the 5-year professional experience requirement and the NISM certification requirement for the Key Investment Team can be fulfilled either by the SAME person or by TWO separate persons!"
+        },
+        {
+          id: "aif-c4-ppm",
+          chapter: "CH_I_II",
+          regBadge: "Ch. II | Reg. 11 & Reg. 12",
+          chapterTag: "Chapter II • Private Placement Memorandum (PPM) & Annual PPM Audit",
+          title: "Private Placement Memorandum (PPM), SEBI Template, Merchant Banker Due Diligence & PPM Audit",
+          statutoryText:
+            "Every AIF scheme raises funds solely through a Private Placement Memorandum (PPM) filed with SEBI through a registered Merchant Banker at least 30 days prior to launch.",
+          bullets: [
+            "<strong>Mandatory PPM Disclosures [Reg. 11(2)]:</strong> Must disclose all material information about the AIF, Manager, Sponsor, Key Investment Team, targeted corpus, investment strategy, risk factors, fees/expenses, conflict of interest policies, tenure, winding-up conditions, and disciplinary history.",
+            "<strong>Filing Through Merchant Banker (30 Days Prior) [Reg. 12(2)]:</strong> Scheme PPM must be filed with SEBI through a <strong>SEBI-registered Merchant Banker</strong> at least <strong>30 days prior</strong> to launch of the scheme, along with a due diligence certificate from the Merchant Banker (exempted for Angel Funds).",
+            "<strong>Mandatory Annual PPM Audit [SEBI Master Circular]:</strong> Every AIF must conduct an annual audit of compliance with the terms of its PPM by an internal or external auditor/legal professional, and submit the PPM Audit Report to the Trustee/Board/Designated Partners and SEBI within <strong>6 months</strong> from the end of the financial year (exempted where each investor has committed at least <strong>₹70 Crores</strong> and given a written waiver!)."
+          ],
+          hinglishExample:
+            "PPM ek AIF ka 'rulebook aur brochure' hota hai jo har investor ko padhne ke liye diya jaata hai—usmein saaf likha hota hai ki manager kitni fees lega, paisa kahan lagega, aur kya risks hain. Scheme shuru karne se 30 din pehle yeh PPM ek Merchant Banker ke through SEBI ko bhejna padta hai, aur har saal iska audit hota hai ki manager ne PPM ke vaade poore kiye ya nahi!",
+          csTrap:
+            "Annual PPM Audit is exempted for an AIF scheme in which EACH investor has committed at least ₹70 Crores and has furnished a written waiver!"
+        },
+        {
+          id: "aif-c5-corpus-investors",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 10(a), (b), (c) & (f)",
+          chapterTag: "Chapter III • Minimum Corpus, Ticket Size & Maximum 1,000 Investors",
+          title: "Minimum Corpus (₹20 Cr), Minimum Investment (₹1 Cr / ₹25 Lakh) & 1,000 Investors Cap [Reg. 10]",
+          statutoryText:
+            "Regulation 10 prescribes strict minimum capital thresholds at both the scheme level (Corpus) and individual investor level (Ticket Size), plus an upper cap on the number of investors per scheme.",
+          bullets: [
+            "<strong>Minimum Scheme Corpus [Reg. 10(b)]:</strong> Each scheme of an AIF (other than Angel Fund, Social Impact Fund, and SSF) shall have a corpus of <strong>at least ₹20 Crores</strong> (for Social Impact Funds, minimum corpus is <strong>₹5 Crores</strong>).",
+            "<strong>Minimum Investment by an Investor [Reg. 10(c)]:</strong> An AIF shall NOT accept from an investor an investment of value <strong>less than ₹1 Crore</strong>! <strong>Exceptions (₹25 Lakhs):</strong> In case of investors who are <strong>employees or directors of the AIF</strong> or <strong>employees or directors of the Manager</strong>, the minimum value of investment is <strong>₹25 Lakhs</strong> (and for Accredited Investors, no minimum ticket size applies).",
+            "<strong>Joint Investors Rule:</strong> Joint investors are permitted (up to 2 joint holders generally; for spouse/parents/children, no limit on joint holders), provided the minimum investment threshold of ₹1 Crore is met jointly (except employees/directors).",
+            "<strong>Maximum Number of Investors [Reg. 10(f)]:</strong> No scheme of an AIF (other than an Angel Fund, where max is 200) shall have <strong>more than 1,000 investors</strong> (provisions of Companies Act, 2013 also apply if the AIF is formed as a Company)."
+          ],
+          hinglishExample:
+            "Ek normal AIF scheme shuru karne ke liye kam se kam ₹20 Crore ka pool ('Corpus') ikattha hona zaroori hai [Reg. 10(b)]. Aur har investor ko kam se kam ₹1 Crore lagana padega—lekin agar AIF ya Manager ka koi employee ya director khud ke fund mein paisa lagana chahta hai, toh SEBI ne unke liye limit ₹25 Lakh rakhi hai! Ek scheme mein maximum 1,000 investors hi ho sakte hain [Reg. 10(f)].",
+          csTrap:
+            "While an AIF scheme generally allows up to 1,000 investors [Reg. 10(f)], if the AIF is incorporated as a COMPANY, the 200-member private placement limit under Section 42 of the Companies Act, 2013 will also restrict it!"
+        },
+        {
+          id: "aif-c6-sponsor-interest",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 10(d)",
+          chapterTag: "Chapter III • Sponsor / Manager Continuing Interest (Skin-in-the-Game)",
+          title: "Sponsor / Manager Continuing Interest: 2.5% (₹5 Cr) vs. 5% (₹10 Cr) [Reg. 10(d)]",
+          statutoryText:
+            "To align the interests of fund managers with outside investors, Regulation 10(d) mandates that the Manager or Sponsor maintain a continuing financial interest in the AIF throughout its life.",
+          bullets: [
+            "<strong>Category I & Category II AIFs:</strong> The Manager or Sponsor shall have a continuing interest in the AIF of <strong>not less than 2.5% of the corpus OR ₹5 Crores, whichever is LOWER</strong>!",
+            "<strong>Category III AIFs:</strong> The Manager or Sponsor shall have a continuing interest in the AIF of <strong>not less than 5% of the corpus OR ₹10 Crores, whichever is LOWER</strong>!",
+            "<strong>Angel Funds [Reg. 19E]:</strong> Manager or Sponsor must maintain a continuing interest of <strong>not less than 2.5% of the corpus OR ₹50 Lakhs, whichever is LOWER</strong>.",
+            "<strong>Strict Lock-In & Prohibition on Fee Waiver Substitution:</strong> This continuing interest <strong>shall NOT be through the waiver of management fees</strong> (it must be actual capital contribution) and shall remain locked in throughout the tenure of the AIF (must be disclosed in the PPM)."
+          ],
+          hinglishExample:
+            "Investors ko yeh bharosa dene ke liye ki fund manager sirf doosron ke paise se khel nahi raha balki khud ka paisa bhi daav par laga hai, SEBI kehta hai ki Sponsor/Manager ko apni jeb se paisa daalna hoga: Category I/II mein corpus ka 2.5% ya ₹5 Crore (jo kam ho), aur Category III mein 5% ya ₹10 Crore (jo kam ho). Manager yeh nahi bol sakta ki 'meri management fees maaf kar do aur use hi mera investment maan lo'!",
+          csTrap:
+            "Notice the words 'WHICHEVER IS LOWER' in Reg. 10(d)! If a Category II AIF has a corpus of ₹400 Crores, 2.5% is ₹10 Cr, so the Sponsor only needs to maintain ₹5 Crores (whichever is lower)—and NEVER via fee waiver!"
+        },
+        {
+          id: "aif-c7-tenure-windingup",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 13 & Reg. 29",
+          chapterTag: "Chapter III & IV • Tenure, 2-Year Extension & Winding Up of AIF",
+          title: "Close-Ended vs. Open-Ended AIFs, Minimum 3-Year Tenure, 2-Year Extension & Winding Up",
+          statutoryText:
+            "Regulation 13 mandates that Category I and II AIFs be close-ended with a minimum 3-year tenure, extendable by at most 2 years with super-majority investor consent, while Regulation 29 governs winding up.",
+          bullets: [
+            "<strong>Close-Ended Mandatory for Cat I & Cat II [Reg. 13(1)]:</strong> Category I and Category II AIFs shall be <strong>close-ended</strong> and their tenure shall be determined at the time of application, subject to a <strong>minimum tenure of 3 years</strong>.",
+            "<strong>Open-Ended Permitted Only for Cat III [Reg. 13(2)]:</strong> Category III AIFs may be either <strong>open-ended or close-ended</strong>.",
+            "<strong>Extension of Tenure (Max 2 Years) [Reg. 13(5)]:</strong> Extension of the tenure of a close-ended AIF is permitted up to a maximum of <strong>2 years</strong>, subject to approval of <strong>two-thirds (2/3rd) of the unit holders by value of their investment</strong> in the AIF! (In absence of consent, the AIF must fully liquidate within <strong>1 year</strong> following expiration of fund tenure/extended tenure, or enter a Liquidation Scheme / In-Specie Distribution with 75% investor consent).",
+            "<strong>Grounds for Winding Up [Reg. 29]:</strong> An AIF set up as a Trust is wound up when: (a) tenure expires; (b) Trustees opine winding up is in investors' interest; (c) <strong>75% of investors by value of investment</strong> pass a resolution for winding up; or (d) SEBI so directs in the interest of investors. Certificate of Registration must be surrendered to SEBI upon completion of winding up."
+          ],
+          hinglishExample:
+            "Category I aur II funds kam se kam 3 saal ke liye lock ('close-ended') hote hain kyunki startups ya real estate ko badhne mein waqt lagta hai. Agar 5 saal baad bhi kuch shares bik nahi paaye, toh manager investors se pooch kar maximum 2 saal ka extension le sakta hai—bas shart yeh hai ki value ke hisaab se kam se kam 2/3rd (66.67%) investors haan bolein [Reg. 13(5)]!",
+          csTrap:
+            "Compare the investor consent thresholds: Extension of AIF tenure (up to 2 years) under Reg. 13(5) requires 2/3rd (66.67%) by value, whereas premature Winding Up under Reg. 29 requires 75% by value!"
+        },
+        {
+          id: "aif-c8-general-investment",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 15",
+          chapterTag: "Chapter III • General Investment Conditions & Diversification Limits",
+          title: "General Investment Conditions: Overseas Cap, Concentration Limits (25% / 10%) & Associate Rule [Reg. 15]",
+          statutoryText:
+            "Regulation 15 lays down cross-category rules governing overseas investments, single-investee concentration caps, restrictions on investing in associates, and temporary deployment of uninvested funds.",
+          bullets: [
+            "<strong>Overseas Investment [Reg. 15(1)(a)]:</strong> AIFs may invest in securities of companies incorporated outside India subject to RBI and SEBI guidelines (overall industry-wide cap of US$ 1,500 million; investee company must have an Indian connection).",
+            "<strong>Concentration Limits — Cat I & II vs. Cat III [Reg. 15(1)(c) & (d)]:</strong> (a) <strong>Category I and Category II AIFs</strong> shall invest <strong>not more than 25% of the investable funds</strong> in one Investee Company (directly or through investment in units of other AIFs); (b) <strong>Category III AIFs</strong> shall invest <strong>not more than 10% of the investable funds</strong> in one Investee Company (for Large Value Funds for Accredited Investors, limits relax to 50% for Cat I/II and 20% for Cat III).",
+            "<strong>Restriction on Investment in Associates [Reg. 15(1)(f)]:</strong> An AIF shall NOT invest in an <strong>associate</strong> (or units of an AIF managed/sponsored by its Manager/Sponsor or associates), EXCEPT with the prior approval of <strong>75% of investors by value of their investment</strong> in the AIF!",
+            "<strong>Temporary Deployment of Uninvested Funds [Reg. 15(1)(e)]:</strong> Uninvested portion of investable funds and divestment proceeds (until distribution) may be invested only in <strong>liquid mutual funds, bank deposits, or other liquid assets of higher quality</strong> such as Treasury Bills, Triparty Repo (TREPS), Commercial Papers, or Certificates of Deposit."
+          ],
+          hinglishExample:
+            "SEBI chahta hai ki fund manager saara paisa ek hi company mein daal kar risk na le—isliye Category I aur II ek company mein maximum 25% paisa hi laga sakte hain, aur Category III (jo zyada risky hoti hai) ek company mein maximum 10% hi laga sakti hai [Reg. 15]! Aur agar manager apni hi kisi associate company mein invest karna chahta hai, toh pehle 75% investors ki permission leni padegi!",
+          csTrap:
+            "Single-investee concentration limit under Reg. 15 is 25% of investable funds for Category I & II AIFs, and 10% of investable funds for Category III AIFs!"
+        },
+        {
+          id: "aif-c9-cat1-conditions",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 16",
+          chapterTag: "Chapter III • Category I AIF Specific Investment Conditions",
+          title: "Category I AIFs: VCF (75% Unlisted Equity), SME, Social Impact, Infra & Leverage Ban [Reg. 16]",
+          statutoryText:
+            "Regulation 16 imposes tailored portfolio allocation mandates on each sub-category of Category I AIFs and strictly prohibits borrowing or leverage.",
+          bullets: [
+            "<strong>Strict Prohibition on Leverage [Reg. 16(1)(c)]:</strong> Category I AIFs <strong>shall NOT borrow funds directly or indirectly or engage in any leverage</strong> EXCEPT for meeting temporary funding requirements for <strong>not more than 30 days</strong>, on <strong>not more than 4 occasions in a year</strong>, and <strong>not more than 10% of the investable funds</strong>!",
+            "<strong>Venture Capital Funds (VCFs) [Reg. 16(2)]:</strong> At least <strong>75% of investable funds</strong> shall be invested in unlisted equity shares or equity-linked instruments of a venture capital undertaking (VCU) or in companies listed/proposed to be listed on an SME exchange.",
+            "<strong>SME Funds [Reg. 16(3)]:</strong> At least <strong>75% of investable funds</strong> shall be invested in unlisted securities or partnership interest of venture capital undertakings or investee companies which are SMEs or in companies listed/proposed to be listed on an SME exchange.",
+            "<strong>Social Impact Funds [Reg. 16(4)]:</strong> At least <strong>75% of investable funds</strong> shall be invested in unlisted securities or partnership interest of social ventures or in units of social ventures / ZCZP instruments listed on Social Stock Exchange (grants allowed up to 25% if disclosed).",
+            "<strong>Infrastructure Funds [Reg. 16(5)]:</strong> At least <strong>75% of investable funds</strong> shall be invested in unlisted securities or partnership interest of venture capital undertakings or investee companies or SPVs engaged in operating/developing/holding infrastructure projects."
+          ],
+          hinglishExample:
+            "Category I ke har sub-fund (VCF, SME, Social Impact, Infrastructure) ko apna kam se kam 75% paisa apne hi core sector mein lagana padta hai [Reg. 16]. Aur yeh funds udhaar lekar ('leverage') invest nahi kar sakte—sirf chhote-mote temporary kharchon ke liye saal mein max 4 baar, 30 din tak, aur investable funds ke 10% tak hi udhaar le sakte hain!",
+          csTrap:
+            "Both Category I [Reg. 16(1)(c)] and Category II [Reg. 17(c)] AIFs share the exact same temporary borrowing exception: max 30 days, max 4 occasions per year, and max 10% of investable funds!"
+        },
+        {
+          id: "aif-c10-cat2-conditions",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 17",
+          chapterTag: "Chapter III • Category II AIF Specific Investment Conditions",
+          title: "Category II AIFs: Primarily Unlisted Companies, Debt Fund Rules & Borrowing Ban [Reg. 17]",
+          statutoryText:
+            "Regulation 17 governs Category II AIFs (PE Funds, Debt Funds, Real Estate Funds, Fund of Funds), mandating a primary focus on unlisted investee companies and barring leverage.",
+          bullets: [
+            "<strong>Primary Investment in Unlisted Companies [Reg. 17(a)]:</strong> Category II AIFs shall invest <strong>primarily in unlisted investee companies</strong> directly or through investment in units of other AIFs (i.e., >50% of investable funds must be in unlisted securities; balance may be invested in listed securities/derivatives solely for hedging).",
+            "<strong>Prohibition on Leverage [Reg. 17(c)]:</strong> Category II AIFs <strong>shall NOT borrow funds directly or indirectly or engage in leverage</strong> EXCEPT for meeting temporary funding requirements for <strong>not more than 30 days</strong>, not more than <strong>4 occasions in a year</strong>, and not more than <strong>10% of investable funds</strong>.",
+            "<strong>Hedging Only in Derivatives [Reg. 17(d)]:</strong> May enter into an agreement with a merchant banker to subscribe to the unsubscribed portion of an issue (underwriting) or to receive/deliver securities in the process of market making under ICDR, and may buy/sell credit default swaps (CDS) only for hedging/permissible RBI norms.",
+            "<strong>Exemption from certain Companies Act provisions [Reg. 17(e)]:</strong> Category II AIFs are exempt from Section 67(3) and 42 procedural overlaps as notified, and QIB status is conferred on all SEBI-registered AIFs under ICDR!"
+          ],
+          hinglishExample:
+            "Category II AIF (jaise Private Equity ya Real Estate Fund) ka main kaam unlisted companies mein invest karna hota hai [Reg. 17(a)]. Yeh bhi stock market ke Hedge Funds ki tarah udhaar (leverage) lekar satta nahi laga sakte—sirf 30 din / 4 baar / 10% tak ka chhota operational loan hi le sakte hain!",
+          csTrap:
+            "All SEBI-registered AIFs (Category I, II, and III) are recognized as Qualified Institutional Buyers (QIBs) under SEBI (ICDR) Regulations, 2018!"
+        },
+        {
+          id: "aif-c11-cat3-conditions",
+          chapter: "CH_III_INV",
+          regBadge: "Ch. III | Reg. 18",
+          chapterTag: "Chapter III • Category III AIFs, 2x Leverage Limit & Risk Management",
+          title: "Category III AIFs: Listed/Unlisted Derivatives, 2x NAV Leverage Cap & Risk Norms [Reg. 18]",
+          statutoryText:
+            "Regulation 18 allows Category III AIFs to invest in listed/unlisted securities and derivatives and employ leverage up to 2 times NAV with explicit investor consent and strict risk controls.",
+          bullets: [
+            "<strong>Permitted Investments [Reg. 18(a)–(b)]:</strong> Category III AIFs may invest in securities of listed or unlisted investee companies, derivatives, units of other AIFs, or complex/structured products (and may deal in goods/commodity derivatives subject to SEBI guidelines).",
+            "<strong>Leverage Permitted up to 2x NAV [Reg. 18(c)]:</strong> Category III AIFs may engage in leverage or borrow subject to <strong>consent from the investors</strong> in the fund and subject to a maximum limit specified by SEBI—currently capped at <strong>2 times (200%) of the Net Asset Value (NAV)</strong> of the fund!",
+            "<strong>Breach Reporting & Risk Management [Reg. 18(d)]:</strong> Category III AIFs employing leverage must maintain an independent custodian, disclose total leverage to investors and SEBI periodically, and if leverage exceeds the 2x NAV limit at end of day, report the breach to the custodian and SEBI and bring it back within limits by the end of the next trading day!"
+          ],
+          hinglishExample:
+            "Teeno categories mein sirf Category III AIF (Hedge Fund) ko hi udhaar lekar ('leverage') aur derivatives ke zariye trading karne ki azaadi hai [Reg. 18]—lekin ispar bhi ek break laga hai: agar fund ka NAV ₹100 Crore hai, toh woh total exposure/leverage ₹200 Crore (2x NAV) se zyada nahi le sakta!",
+          csTrap:
+            "Maximum leverage permitted for a Category III AIF is 2 TIMES (200%) of its Net Asset Value (NAV), and only with investor consent disclosed in the PPM!"
+        },
+        {
+          id: "aif-c12-angel-funds",
+          chapter: "CH_IIIA_IIIC",
+          regBadge: "Ch. III-A | Reg. 19A to Reg. 19H",
+          chapterTag: "Chapter III-A • Angel Funds (Startup Seed Funding Framework)",
+          title: "Angel Funds: ₹5 Cr Corpus, ₹25 Lakh Ticket, ₹25L–₹15 Cr Investee Cap, Max 200 Angels & 1-Yr Lock-In",
+          statutoryText:
+            "Chapter III-A creates a dedicated framework under Category I VCF for Angel Funds pooling capital from Angel Investors to fund early-stage startups.",
+          bullets: [
+            "<strong>Reg. 19A Angel Investor Eligibility:</strong> (a) An <strong>Individual</strong> having net tangible assets of <strong>at least ₹2 Crores</strong> (excluding value of principal residence) AND having early-stage investment experience / serial entrepreneur / ≥10 years senior management experience; (b) A <strong>Body Corporate</strong> with net worth of <strong>at least ₹10 Crores</strong>; or (c) An AIF registered under these regulations or a VCF registered under legacy regulations.",
+            "<strong>Reg. 19D Corpus, Ticket Size & Max 200 Investors:</strong> Minimum corpus = <strong>₹5 Crores</strong>; minimum investment by each Angel Investor = <strong>₹25 Lakhs</strong> (to be invested over a maximum period of <strong>5 years</strong>); maximum number of Angel Investors in a scheme = <strong>200</strong>.",
+            "<strong>Reg. 19E Sponsor Continuing Interest:</strong> Manager or Sponsor must maintain a continuing interest of <strong>not less than 2.5% of the corpus OR ₹50 Lakhs, whichever is LOWER</strong>.",
+            "<strong>Reg. 19F Investment Conditions & 1-Year Lock-In:</strong> Investee company must be incorporated in India, not promoted/sponsored/related to an industrial group whose group turnover exceeds <strong>₹300 Crores</strong>; investment in any one venture capital undertaking shall be <strong>not less than ₹25 Lakhs and not more than ₹15 Crores</strong>; investment must be locked in for a period of <strong>1 year</strong>! Prior written approval of each Angel Investor is taken before investing in a specific startup."
+          ],
+          hinglishExample:
+            "Naye startups ko shuruati seed funding dene ke liye Angel Funds [Chapter III-A] banaye gaye hain. Ismein normal AIF wale ₹20 Cr corpus aur ₹1 Cr ticket ke bajay sasti limits hain: sirf ₹5 Cr ka corpus [Reg. 19D], har Angel Investor kam se kam ₹25 Lakh lagayega (max 200 angels), aur fund ek startup mein ₹25 Lakh se ₹15 Crore tak laga sakta hai jo 1 saal ke liye lock rahega [Reg. 19F]!",
+          csTrap:
+            "Remember the Angel Fund numbers: Corpus ₹5 Cr | Min Investor ₹25 Lakh | Max Investors 200 | Sponsor Interest 2.5% or ₹50 Lakh (lower) | Investee Ticket ₹25 Lakh to ₹15 Cr | Lock-in 1 Year!"
+        },
+        {
+          id: "aif-c13-ssf",
+          chapter: "CH_IIIA_IIIC",
+          regBadge: "Ch. III-B | Reg. 19I to Reg. 19M",
+          chapterTag: "Chapter III-B • Special Situation Funds (SSF — Stressed Assets)",
+          title: "Special Situation Funds (SSF): ₹100 Cr Corpus, ₹10 Cr Ticket & Stressed Loan/IBC Resolution [Reg. 19I–19M]",
+          statutoryText:
+            "Chapter III-B introduces Special Situation Funds (SSFs) as a sub-category under Category I AIF to acquire stressed loans under RBI norms and invest in companies undergoing insolvency resolution under IBC, 2016.",
+          bullets: [
+            "<strong>Sub-Category under Category I AIF [Reg. 19J]:</strong> SSF invests exclusively in 'Special Situation Assets'—namely: (a) Stressed loans available for acquisition in terms of RBI (Transfer of Loan Exposures) Directions, 2021 or as part of a resolution plan approved under IBC, 2016; (b) Security receipts issued by an Asset Reconstruction Company (ARC); (c) Securities of investee companies whose stressed loans are available for acquisition or which are undergoing CIRP/resolution under IBC.",
+            "<strong>Minimum Corpus (₹100 Crores) & Minimum Ticket Size (₹10 Crores) [Reg. 19L]:</strong> Each scheme of an SSF shall have a corpus of <strong>at least ₹100 Crores</strong>. Minimum investment by an investor = <strong>₹10 Crores</strong> (reduced to <strong>₹5 Crores</strong> in case of an Accredited Investor, and <strong>₹25 Lakhs</strong> for employees/directors of the SSF or Manager).",
+            "<strong>No 25% Concentration Limit & 6-Month Lock-In on Stressed Loans [Reg. 19M]:</strong> SSFs are <strong>exempted from the 25% single-investee concentration limit</strong> under Reg. 15(1)(c)! However, stressed loans acquired by an SSF are subject to a minimum lock-in period of <strong>6 months</strong> (not applicable if recovery happens from the borrower)."
+          ],
+          hinglishExample:
+            "Jab koi badi company bank ka loan nahi chuka paati aur NCLT (IBC) mein chali jaati hai, toh uske doobe hue loans aur assets ko khareed kar sudharne ke liye Special Situation Funds (SSF) [Chapter III-B] banaye gaye hain. Isliye iski limit badi hai: ₹100 Crore ka corpus aur har investor ke liye ₹10 Crore minimum investment [Reg. 19L]!",
+          csTrap:
+            "Special Situation Funds (SSFs) require a minimum corpus of ₹100 Crores and minimum investment of ₹10 Crores (₹5 Cr for Accredited Investors), and are EXEMPT from the 25% single-company concentration cap!"
+        },
+        {
+          id: "aif-c14-cdmdf",
+          chapter: "CH_IIIA_IIIC",
+          regBadge: "Ch. III-C | Reg. 19N to Reg. 19Y",
+          chapterTag: "Chapter III-C • Corporate Debt Market Development Fund (CDMDF)",
+          title: "Corporate Debt Market Development Fund (CDMDF): Backstop Facility for Debt Mutual Funds",
+          statutoryText:
+            "Chapter III-C establishes the Corporate Debt Market Development Fund (CDMDF) as a close-ended AIF backstop facility to purchase investment-grade corporate debt securities from specified Debt Mutual Funds during market dislocations.",
+          bullets: [
+            "<strong>Purpose & Structure [Reg. 19O & 19P]:</strong> Set up as a close-ended fund with an initial tenure of <strong>15 years</strong> (extendable with SEBI approval) to act as a liquidity backstop during stressed market conditions and instill confidence among participants in the corporate bond market.",
+            "<strong>Eligible Unit Holders [Reg. 19Q]:</strong> Units of CDMDF are subscribed ONLY by <strong>Asset Management Companies (AMCs)</strong> of Mutual Funds and <strong>specified debt-oriented Mutual Fund schemes</strong> (contributing 25 bps of AUM of specified debt schemes, plus AMC contribution).",
+            "<strong>Investment & Borrowing Powers [Reg. 19R–19T]:</strong> During normal times, CDMDF invests in low-duration Government Securities (G-Secs), T-Bills, and TREPS; during market dislocation (as declared by SEBI), it purchases investment-grade listed corporate debt securities (residual maturity ≤5 years) from eligible debt MFs at fair/adjusted prices, and is permitted to borrow up to <strong>10 times</strong> its corpus (backed by Government guarantee)!"
+          ],
+          hinglishExample:
+            "Kabhi-kabhi bond market mein panic aa jaata hai aur Debt Mutual Funds ke paas corporate bonds bechne ke liye koi khareedar nahi bachta (jaise Franklin Templeton crisis ke time hua tha). Aisi emergency mein Debt Mutual Funds ke bonds khareed kar unhe cash dene ke liye SEBI ne 'CDMDF' [Chapter III-C] banaya hai—jismein saare Mutual Funds aur AMCs milkar paisa lagate hain!",
+          csTrap:
+            "Units of CDMDF under Chapter III-C can ONLY be subscribed by AMCs and specified debt-oriented Mutual Fund schemes—never by retail or general HNIs!"
+        },
+        {
+          id: "aif-c15-coinvestment-demat",
+          chapter: "CH_IV_VI",
+          regBadge: "Ch. III & IV | Reg. 10, Reg. 15 & PMS Regs.",
+          chapterTag: "Co-Investment Portfolio Manager (CPM) & Mandatory Dematerialisation",
+          title: "Co-Investment via Co-Investment Portfolio Manager (CPM) & Dematerialisation of AIF Units",
+          statutoryText:
+            "SEBI regulates co-investment opportunities offered to AIF investors through the Co-Investment Portfolio Manager (CPM) framework and mandates dematerialisation of AIF units.",
+          bullets: [
+            "<strong>Co-Investment Rules [Reg. 2(1)(fa) & Reg. 15(1)(b)]:</strong> 'Co-investment' means investment made by a Manager or Sponsor or investor of Category I or Category II AIF(s) in investee companies where such Category I or Category II AIF(s) make investment.",
+            "<strong>Mandatory Co-Investment Portfolio Manager (CPM) Route:</strong> Co-investment by an investor of a Category I or II AIF shall be facilitated ONLY through a <strong>Co-Investment Portfolio Manager</strong> (registered under SEBI Portfolio Managers Regulations, 2020), and the terms of co-investment (including exit timing) shall <strong>NOT be more favourable</strong> than those offered to the AIF itself!",
+            "<strong>Mandatory Dematerialisation of AIF Units [SEBI Circular]:</strong> All AIFs must issue their units strictly in <strong>dematerialised form</strong> (credited to investors' demat accounts via NSDL/CDSL) and hold their investments in dematerialised form (subject to specified exemptions for legacy/non-demat instruments)."
+          ],
+          hinglishExample:
+            "Maan lo ek AIF kisi startup mein ₹20 Crore laga raha hai aur uska ek bada investor bolta hai ki 'Mujhe apni taraf se is startup mein ₹5 Crore aur lagane hain'—ise Co-Investment kehte hain. SEBI kehta hai ki yeh extra paisa sirf registered 'Co-Investment Portfolio Manager (CPM)' ke zariye hi lagega, aur is investor ko AIF se behtar terms ya pehle exit nahi mil sakta!",
+          csTrap:
+            "Co-investment terms offered to an AIF investor can NEVER be more favourable than the terms of investment of the AIF, and exit from co-investment must be simultaneous with the AIF's exit!"
+        },
+        {
+          id: "aif-c16-valuation-stewardship",
+          chapter: "CH_IV_VI",
+          regBadge: "Ch. IV | Reg. 23 & Schedule III",
+          chapterTag: "Chapter IV • Valuation of Portfolio, NAV Disclosure & Stewardship Code",
+          title: "Valuation Frequency (6 Months vs. Quarterly/Monthly), Independent Valuer & Stewardship Code [Reg. 23]",
+          statutoryText:
+            "Regulation 23 enforces periodic independent valuation of AIF portfolios and Net Asset Value (NAV) disclosures to investors, supplemented by SEBI's Stewardship Code for institutional investors.",
+          bullets: [
+            "<strong>Category I & Category II Valuation (Every 6 Months) [Reg. 23(2)]:</strong> Category I and Category II AIFs shall undertake valuation of their investments, at least <strong>once in every 6 months</strong>, by an <strong>independent valuer</strong> appointed by the AIF (extendable to once in <strong>1 year</strong> with approval of <strong>75% of investors by value</strong>!).",
+            "<strong>Category III NAV Disclosure (Quarterly / Monthly) [Reg. 23(3)]:</strong> Category III AIFs shall ensure that calculation of the Net Asset Value (NAV) is independent from the fund management function of the AIF and such NAV shall be disclosed to the investors at intervals not longer than a <strong>quarter (every 3 months) for close-ended funds</strong> and at intervals not longer than a <strong>month for open-ended funds</strong>!",
+            "<strong>Mandatory Stewardship Code [SEBI Circular]:</strong> All categories of AIFs must follow SEBI's Stewardship Code in relation to their investments in listed equities—formulating a stewardship policy, managing conflicts of interest, monitoring investee companies, and disclosing voting policies/records."
+          ],
+          hinglishExample:
+            "Investors ko pata hona chahiye ki unke lagaye hue ₹1 Crore ki aaj kya value hai! Isliye Category I aur II AIFs har 6 mahine mein ek independent valuer se apne portfolio ki valuation karate hain [Reg. 23(2)], jabki Category III AIFs ko close-ended hone par har 3 mahine (quarter) aur open-ended hone par har mahine NAV batana padta hai [Reg. 23(3)]!",
+          csTrap:
+            "Memorize the valuation timelines under Reg. 23: Cat I & II = Every 6 months (relaxable to 1 year with 75% investor consent); Cat III Close-Ended = Quarterly; Cat III Open-Ended = Monthly!"
+        },
+        {
+          id: "aif-c17-governance-odr",
+          chapter: "CH_IV_VI",
+          regBadge: "Ch. IV | Reg. 20 to Reg. 22 & Reg. 25",
+          chapterTag: "Chapter IV • Governance, Compliance Officer, Custodian & Investor Dispute (ODR)",
+          title: "Fiduciary Duties, Compliance Officer, Mandatory Custodian & SCORES / ODR [Reg. 20–25]",
+          statutoryText:
+            "Chapter IV casts strict fiduciary obligations on Sponsors, Managers, and Trustees, mandates independent custodians and a dedicated Compliance Officer, and integrates SEBI's Online Dispute Resolution (ODR) mechanism.",
+          bullets: [
+            "<strong>Fiduciary Responsibility & Code of Conduct [Reg. 20(1) & Fourth Schedule]:</strong> Sponsor, Manager, and Key Management Personnel act in a fiduciary capacity towards investors, must act honestly and transparently, maintain an arms-length relationship, and abide by the Code of Conduct in the Fourth Schedule.",
+            "<strong>Mandatory Compliance Officer [Reg. 20(17)]:</strong> Every AIF must appoint a <strong>Compliance Officer</strong> (distinct from CEO/MD) who is responsible for monitoring compliance with the SEBI Act, AIF Regulations, and circulars, and immediately reporting any non-compliance to SEBI.",
+            "<strong>Mandatory Custodian Appointment [Reg. 20(11)]:</strong> Sponsor or Manager of an AIF MUST appoint a <strong>SEBI-registered Custodian</strong> for safekeeping of securities of the AIF (mandatory for ALL Category III AIFs, and for Category I & II AIFs whose corpus exceeds <strong>₹500 Crores</strong>—and for all AIFs holding dematerialised/transacting CDS/commodities as notified).",
+            "<strong>Investor Grievance Redressal, SCORES & Online Dispute Resolution (ODR) [Reg. 25]:</strong> AIFs must register on <strong>SCORES</strong> and SEBI's <strong>SMART ODR Portal</strong>; unresolved investor disputes must be resolved through conciliation/arbitration via ODR (or mutual dispute resolution mechanism disclosed in PPM)."
+          ],
+          hinglishExample:
+            "AIF chalane wale Manager par investors ka paisa sambhalne ki badi zimmedari ('fiduciary duty') hoti hai [Reg. 20]. Har AIF ko ek alag Compliance Officer rakhna padta hai jo check kare ki saare SEBI rules follow ho rahe hain, aur agar investor ko koi shikayat ho toh woh SCORES ya SEBI ke Online Dispute Resolution (ODR) portal par complaint kar sakta hai [Reg. 25]!",
+          csTrap:
+            "Under Reg. 20(11), appointing a SEBI-registered Custodian is mandatory for ALL Category III AIFs irrespective of corpus size, and for Category I & II AIFs with corpus > ₹500 Crores!"
+        },
+        {
+          id: "aif-c18-inspection-penalties",
+          chapter: "CH_IV_VI",
+          regBadge: "Ch. V & VI | Reg. 24 & Reg. 30 to Reg. 39",
+          chapterTag: "Chapter V & VI • Books of Account, Inspection & Enforcement Action",
+          title: "Maintenance of Records (5 Years), SEBI Inspection [Reg. 30] & Penalties [Reg. 36–39]",
+          statutoryText:
+            "Chapters V and VI require AIFs to preserve statutory books and records for 5 years post winding up and empower SEBI to inspect books, appoint auditors, and impose strict regulatory sanctions.",
+          bullets: [
+            "<strong>Books of Account & 5-Year Preservation [Reg. 27]:</strong> Manager and Sponsor must maintain proper books of account, records, and documents explaining all transactions and financial position of the AIF, and preserve them for a period of <strong>at least 5 years after the winding up of the AIF</strong>!",
+            "<strong>SEBI's Right to Inspect [Reg. 30–34]:</strong> SEBI may suo motu or upon receiving information/complaint appoint an Inspecting Authority to inspect books, records, and documents of the AIF, Sponsor, Manager, or Trustee (normally after giving <strong>10 days' notice</strong>, unless SEBI is satisfied that notice would defeat the purpose of inspection).",
+            "<strong>Action in Case of Default [Reg. 36–39 & SEBI Act]:</strong> On contravention of AIF Regulations, SEBI may suspend or cancel the Certificate of Registration under SEBI (Intermediaries) Regulations, 2008, direct refund of investor money, debar Sponsor/Manager/KMP from capital markets under Section 11B, and impose monetary adjudication penalties under <strong>Section 15EA</strong> of the SEBI Act, 1992 (minimum ₹1 Lakh up to ₹1 Crore or 3 times the amount of gains made out of default, whichever is higher)!"
+          ],
+          hinglishExample:
+            "AIF band ('wind up') hone ke baad bhi manager purane registers aur records turant nahi phek sakta—kam se kam 5 saal tak sambhal kar rakhne padte hain [Reg. 27]! Aur agar koi garbar ki toh SEBI inspection bhej sakti hai [Reg. 30], registration cancel kar sakti hai, aur SEBI Act ke Section 15EA mein ₹1 Crore ya 3 guna munafe tak ka bhari jurmana laga sakti hai!",
+          csTrap:
+            "Records of an AIF must be preserved for at least 5 YEARS AFTER THE WINDING UP of the AIF [Reg. 27], and monetary penalties for AIF defaults fall specifically under Section 15EA of the SEBI Act, 1992!"
+        }
+      ];
+
+      /* =========================================================================
+         4 STRUCTURED COMPARISON MATRICES & TIMELINES
+         ========================================================================= */
+      const matrix1Categories = [
+        {
+          parameter: "Core Focus & Strategy [Reg. 3(4)]",
+          cat1: "Startups, early-stage ventures, social ventures, SMEs, infrastructure, and stressed assets (SSF)",
+          cat2: "Residual category: Private Equity (PE), Debt Funds, Real Estate Funds, Pre-IPO Funds, Fund of Funds",
+          cat3: "Diverse/complex trading strategies; Hedge Funds, PIPE Funds, Long-Short Equity, Derivatives"
+        },
+        {
+          parameter: "Borrowing / Leverage [Reg. 16–18]",
+          cat1: "Prohibited (except temporary operational borrowing ≤30 days, ≤4 times/yr, ≤10% of investable funds)",
+          cat2: "Prohibited (except temporary operational borrowing ≤30 days, ≤4 times/yr, ≤10% of investable funds)",
+          cat3: "Permitted up to 2 times (200%) of NAV with investor consent & custodian oversight"
+        },
+        {
+          parameter: "Single-Investee Concentration [Reg. 15]",
+          cat1: "Max 25% of investable funds (50% for Large Value Funds for Accredited Investors; exempt for SSF)",
+          cat2: "Max 25% of investable funds (50% for Large Value Funds for Accredited Investors)",
+          cat3: "Max 10% of investable funds (20% for Large Value Funds for Accredited Investors)"
+        },
+        {
+          parameter: "Fund Structure [Reg. 13]",
+          cat1: "Mandatory Close-Ended (minimum 3 years tenure)",
+          cat2: "Mandatory Close-Ended (minimum 3 years tenure)",
+          cat3: "May be either Close-Ended OR Open-Ended"
+        }
+      ];
+
+      const matrix2Thresholds = [
+        {
+          fundType: "General AIF (Cat I, II & III) [Reg. 10]",
+          minCorpus: "₹20 Crores per scheme",
+          minInvestor: "₹1 Crore (₹25 Lakhs for employees/directors of AIF or Manager)",
+          sponsorInterest: "Cat I & II: 2.5% of corpus or ₹5 Cr (lower) | Cat III: 5% of corpus or ₹10 Cr (lower)",
+          maxInvestors: "1,000 investors per scheme (200 if incorporated as Company)"
+        },
+        {
+          fundType: "Angel Fund (Ch. III-A) [Reg. 19D–19F]",
+          minCorpus: "₹5 Crores per scheme",
+          minInvestor: "₹25 Lakhs per Angel Investor (invested over max 5 years)",
+          sponsorInterest: "2.5% of corpus or ₹50 Lakhs (whichever is lower)",
+          maxInvestors: "200 Angel Investors per scheme (investee cap: ₹25L–₹15 Cr)"
+        },
+        {
+          fundType: "Social Impact Fund (Cat I) [Reg. 10 & 16(4)]",
+          minCorpus: "₹5 Crores per scheme",
+          minInvestor: "₹1 Crore (₹25 Lakhs for employees/directors; ₹2 Lakh for Social Impact Fund investing only in NPOs/ZCZP)",
+          sponsorInterest: "2.5% of corpus or ₹5 Crores (whichever is lower)",
+          maxInvestors: "1,000 investors per scheme"
+        },
+        {
+          fundType: "Special Situation Fund (SSF — Ch. III-B) [Reg. 19L]",
+          minCorpus: "₹100 Crores per scheme",
+          minInvestor: "₹10 Crores (₹5 Cr for Accredited Investors; ₹25 Lakhs for employees/directors)",
+          sponsorInterest: "2.5% of corpus or ₹5 Crores (whichever is lower)",
+          maxInvestors: "1,000 investors per scheme (exempt from 25% concentration cap)"
+        }
+      ];
+
+      const matrix3TenureValuation = [
+        {
+          provision: "Minimum Tenure (Cat I & II) [Reg. 13(1)]",
+          requirement: "Minimum 3 years (mandatory close-ended)",
+          authorityConsent: "Determined at time of registration application & disclosed in PPM"
+        },
+        {
+          provision: "Extension of Tenure [Reg. 13(5)]",
+          requirement: "Up to maximum 2 years beyond original tenure",
+          authorityConsent: "Approval of at least 2/3rd (66.67%) of unit holders by value of investment"
+        },
+        {
+          provision: "Premature Winding Up [Reg. 29]",
+          requirement: "Liquidation & distribution of assets + surrender of CoR to SEBI",
+          authorityConsent: "Resolution passed by at least 75% of investors by value of investment"
+        },
+        {
+          provision: "Investment in Associates [Reg. 15(1)(f)]",
+          requirement: "Prohibited unless super-majority investor approval obtained",
+          authorityConsent: "Prior approval of at least 75% of investors by value of investment"
+        },
+        {
+          provision: "Angel Fund Lock-In [Reg. 19F(3)]",
+          requirement: "Minimum 1 year lock-in in investee startup",
+          authorityConsent: "Statutory lock-in (stresses loans in SSF have 6-month lock-in)"
+        },
+        {
+          provision: "Portfolio Valuation / NAV [Reg. 23]",
+          requirement: "Cat I & II: Every 6 months (independent valuer) | Cat III: Quarterly (close-ended) / Monthly (open-ended)",
+          authorityConsent: "Cat I & II extendable to once in 1 year with 75% investor approval by value"
+        }
+      ];
+
+      const matrix4ComplianceTimelines = [
+        { item: "Registration Application [Reg. 3 & 6]", rule: "Filed in Form A; in-principle approval valid for 6 months to submit registered Trust Deed/LLP Agreement" },
+        { item: "Scheme PPM Filing [Reg. 12(2)]", rule: "Filed with SEBI via registered Merchant Banker at least 30 days prior to scheme launch (with DD certificate)" },
+        { item: "Annual PPM Audit [SEBI Master Circular]", rule: "Submitted to Trustee/Board & SEBI within 6 months from end of FY (exempt if every investor committed ≥₹70 Cr + waiver)" },
+        { item: "Temporary Borrowing Cap (Cat I & II) [Reg. 16 & 17]", rule: "Max 30 days duration, max 4 occasions in a year, and max 10% of investable funds" },
+        { item: "Mandatory Custodian [Reg. 20(11)]", rule: "Mandatory for ALL Category III AIFs, and for Category I & II AIFs with corpus > ₹500 Crores" },
+        { item: "Record Preservation [Reg. 27]", rule: "Books of account and records must be preserved for at least 5 years after winding up of the AIF" },
+        { item: "SEBI Inspection Notice [Reg. 30]", rule: "Normally 10 days' prior notice given by Inspecting Authority (dispensed with if notice would defeat inspection)" }
+      ];
+
+      /* =========================================================================
+         22 ACTIVE-RECALL FLASHCARDS
+         ========================================================================= */
+      const flashcardsData = [
+        { id: "aif-fc-1", badge: "Reg. 2(1)(b) • Exemptions", question: "Name any 4 pools expressly excluded from the definition of an Alternative Investment Fund (AIF).", answer: "(1) Mutual Funds, (2) Collective Investment Schemes (CIS), (3) Family Trusts set up for 'relatives' under the Companies Act, 2013, and (4) ESOP / Employee Welfare Trusts (also Holding Companies and RBI-registered ARCs)." },
+        { id: "aif-fc-2", badge: "Reg. 3(4) • Categories", question: "How is a Category II AIF defined under Regulation 3(4)(b)?", answer: "It is a residual category covering AIFs that do NOT fall in Category I or Category III and do NOT undertake leverage or borrowing except to meet temporary operational requirements (e.g., PE Funds, Debt Funds, Real Estate Funds, Fund of Funds)." },
+        { id: "aif-fc-3", badge: "Reg. 4(g) • Key Investment Team", question: "What are the two mandatory qualifications for the Key Investment Team of an AIF Manager?", answer: "(1) At least 1 key personnel with NISM Series-XIX-C certification, AND (2) At least 1 key personnel with a relevant finance/management/professional degree and at least 5 years of capital market/fund management experience (can be the same or two different persons)." },
+        { id: "aif-fc-4", badge: "Reg. 12(2) • PPM Filing", question: "How many days prior to launch must a scheme's PPM be filed with SEBI, and through whom?", answer: "At least 30 days prior to the launch of the scheme, filed through a SEBI-registered Merchant Banker along with a due diligence certificate (exempted for Angel Funds)." },
+        { id: "aif-fc-5", badge: "Master Circular • PPM Audit", question: "When is an AIF scheme exempted from conducting the mandatory Annual PPM Audit?", answer: "When EACH investor in the scheme has committed at least ₹70 Crores and has furnished a written waiver from the requirement of annual PPM audit." },
+        { id: "aif-fc-6", badge: "Reg. 10(b) • Minimum Corpus", question: "State the minimum corpus required per scheme for: (a) General AIF, (b) Angel Fund, (c) Social Impact Fund, and (d) Special Situation Fund (SSF).", answer: "(a) General AIF: ₹20 Crores; (b) Angel Fund: ₹5 Crores; (c) Social Impact Fund: ₹5 Crores; (d) Special Situation Fund (SSF): ₹100 Crores." },
+        { id: "aif-fc-7", badge: "Reg. 10(c) • Minimum Ticket Size", question: "What is the minimum investment amount for an investor in an AIF, and what is the exception for employees/directors?", answer: "Minimum ₹1 Crore for general investors; reduced to ₹25 Lakhs for employees or directors of the AIF or employees or directors of the Manager." },
+        { id: "aif-fc-8", badge: "Reg. 10(f) • Investor Cap", question: "What is the maximum number of investors permitted in a single scheme of a general AIF vs. an Angel Fund?", answer: "Maximum 1,000 investors for a general AIF scheme (200 if formed as a Company), and maximum 200 Angel Investors for an Angel Fund scheme." },
+        { id: "aif-fc-9", badge: "Reg. 10(d) • Continuing Interest", question: "What is the Sponsor/Manager continuing interest requirement for Category I/II AIFs vs. Category III AIFs?", answer: "Category I & II: Not less than 2.5% of corpus OR ₹5 Crores, whichever is LOWER. Category III: Not less than 5% of corpus OR ₹10 Crores, whichever is LOWER (never via fee waiver)." },
+        { id: "aif-fc-10", badge: "Reg. 13 • Tenure & Extension", question: "What is the minimum tenure of Category I/II AIFs, and what is the maximum extension permitted?", answer: "Category I & II AIFs must be close-ended with a minimum tenure of 3 years. Tenure can be extended by up to 2 years with approval of 2/3rd (66.67%) of unit holders by value of investment." },
+        { id: "aif-fc-11", badge: "Reg. 29 • Winding Up", question: "What percentage of investor consent is required for premature winding up of an AIF set up as a Trust?", answer: "75% of investors by value of their investment in the AIF must pass a resolution for winding up." },
+        { id: "aif-fc-12", badge: "Reg. 15 • Concentration Cap", question: "Compare the single-investee concentration limit for Category I & II AIFs vs. Category III AIFs.", answer: "Category I & II AIFs: Maximum 25% of investable funds in one investee company. Category III AIFs: Maximum 10% of investable funds in one investee company." },
+        { id: "aif-fc-13", badge: "Reg. 15(1)(f) • Associates", question: "Can an AIF invest in an associate company or a fund managed by its Sponsor/Manager?", answer: "No, EXCEPT with the prior approval of at least 75% of investors by value of their investment in the AIF." },
+        { id: "aif-fc-14", badge: "Reg. 16 & 17 • Borrowing Exception", question: "Under what strict limits may Category I and Category II AIFs borrow funds temporarily?", answer: "Only for temporary operational needs for not more than 30 days, on not more than 4 occasions in a year, and not more than 10% of investable funds." },
+        { id: "aif-fc-15", badge: "Reg. 18 • Cat III Leverage", question: "What is the maximum leverage allowed for a Category III AIF?", answer: "Up to 2 times (200%) of the Net Asset Value (NAV) of the fund, subject to investor consent." },
+        { id: "aif-fc-16", badge: "Reg. 19A–19F • Angel Funds", question: "State the Sponsor continuing interest, investee ticket range, and lock-in period for an Angel Fund.", answer: "Sponsor interest: 2.5% of corpus or ₹50 Lakhs (whichever is lower); Investee ticket: ₹25 Lakhs to ₹15 Crores; Lock-in: 1 year." },
+        { id: "aif-fc-17", badge: "Reg. 19I–19M • SSF", question: "What is the minimum investment ticket in a Special Situation Fund (SSF) for general vs. Accredited Investors?", answer: "₹10 Crores for general investors, reduced to ₹5 Crores for Accredited Investors (and ₹25 Lakhs for employees/directors)." },
+        { id: "aif-fc-18", badge: "Reg. 19N–19Y • CDMDF", question: "Who can subscribe to the units of the Corporate Debt Market Development Fund (CDMDF)?", answer: "Only Asset Management Companies (AMCs) of Mutual Funds and specified debt-oriented Mutual Fund schemes." },
+        { id: "aif-fc-19", badge: "Reg. 15 • Co-Investment", question: "How must co-investment by an investor of a Category I or II AIF be structured?", answer: "Only through a SEBI-registered Co-Investment Portfolio Manager (CPM), and on terms not more favourable than those offered to the AIF (including simultaneous exit)." },
+        { id: "aif-fc-20", badge: "Reg. 23 • Valuation Frequency", question: "How frequently must Category I & II AIFs conduct independent portfolio valuation vs. Category III NAV disclosure?", answer: "Cat I & II: At least once every 6 months (extendable to 1 year with 75% investor consent). Cat III: Quarterly (close-ended) or Monthly (open-ended)." },
+        { id: "aif-fc-21", badge: "Reg. 20(11) • Custodian", question: "When is appointment of a SEBI-registered Custodian mandatory for an AIF?", answer: "Mandatory for ALL Category III AIFs irrespective of corpus, and for Category I & II AIFs whose corpus exceeds ₹500 Crores." },
+        { id: "aif-fc-22", badge: "Reg. 27 & Sec. 15EA • Records & Penalty", question: "For how many years must AIF records be preserved after winding up, and under which section of the SEBI Act are monetary penalties imposed?", answer: "Records must be preserved for at least 5 years after winding up [Reg. 27]. Monetary penalties are imposed under Section 15EA of the SEBI Act, 1992." }
+      ];
+
+      /* =========================================================================
+         15 CS PROFESSIONAL SCENARIO MCQS WITH EASY HINGLISH EXPLANATIONS
+         ========================================================================= */
+      const quizData = [
+        {
+          id: "aif-q1",
+          tag: "Reg. 2(1)(b) • AIF Exemptions",
+          scenario: "The Malhotra family sets up 'Malhotra Parivar Trust' under the Indian Trusts Act, 1882 exclusively for the financial benefit and wealth management of Mr. Malhotra, his spouse, children, and parents (all falling within 'relatives' under the Companies Act, 2013).",
+          question: "Does Malhotra Parivar Trust require registration as an AIF under SEBI (AIF) Regulations, 2012?",
+          options: [
+            "Yes, as a Category II AIF if its corpus exceeds ₹20 Crores",
+            "No, because a Family Trust set up for the benefit of 'relatives' under the Companies Act, 2013 is expressly excluded from the definition of AIF under Reg. 2(1)(b)",
+            "Yes, as a Category I Social Impact Fund",
+            "Only if it invests in listed equities"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 2(1)(b) ke proviso mein saaf likha hai ki jo Family Trust sirf Companies Act ke 'relatives' ke fayde ke liye banaya jaata hai, woh AIF nahi maana jaata—chahe paisa kitna bhi ho!"
+        },
+        {
+          id: "aif-q2",
+          tag: "Reg. 3(4) • Category Classification",
+          scenario: "Vanguard Credit Opportunities Fund is established as an LLP in India to invest primarily in unlisted corporate debt instruments without taking any leverage (except temporary operational borrowing).",
+          question: "Under which category must Vanguard Credit Opportunities Fund apply for registration?",
+          options: [
+            "Category I AIF",
+            "Category II AIF (residual category covering PE Funds and Debt Funds without leverage)",
+            "Category III AIF",
+            "Angel Fund"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Debt Funds aur Private Equity Funds jo bina leverage ke kaam karte hain, woh Category II AIF (residual category) ke under aate hain [Reg. 3(4)(b)]!"
+        },
+        {
+          id: "aif-q3",
+          tag: "Reg. 10(c) • Minimum Ticket Size",
+          scenario: "Apex Growth Fund (Category II AIF) accepts ₹1.5 Cr each from 12 HNI investors, ₹25 Lakhs from its own full-time Chief Investment Officer, and ₹40 Lakhs from a retired external banker who is neither an employee nor a director of the AIF or Manager.",
+          question: "Which subscription violates Regulation 10(c)?",
+          options: [
+            "₹25 Lakhs from the Chief Investment Officer",
+            "₹40 Lakhs from the retired external banker (minimum ticket for non-employee/director is ₹1 Crore)",
+            "₹1.5 Cr from the 12 HNI investors",
+            "None—all three are valid"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: ₹25 Lakh ki chhoot sirf AIF ya Manager ke employees aur directors ko milti hai [Reg. 10(c)]. Bahar ke kisi bhi investor (retired banker) ko kam se kam ₹1 Crore lagana zaroori hai!"
+        },
+        {
+          id: "aif-q4",
+          tag: "Reg. 10(d) • Sponsor Continuing Interest",
+          scenario: "Zenith Alpha Fund (a Category III AIF) has a total corpus of ₹500 Crores. The Sponsor proposes to maintain a continuing interest of ₹8 Crores in cash and ₹2 Crores by waiving its annual management fees.",
+          question: "Is the Sponsor compliant with Regulation 10(d)?",
+          options: [
+            "Yes, because ₹8 Cr + ₹2 Cr equals ₹10 Cr",
+            "No, because continuing interest for Category III must be 5% of corpus (₹25 Cr) or ₹10 Crores, whichever is lower—and ₹10 Crores must be actual investment, NEVER through waiver of management fees",
+            "Yes, because Category III only requires ₹5 Crores",
+            "No, because Category III requires ₹25 Crores"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Category III AIF mein Sponsor ko 5% (₹25 Cr) ya ₹10 Crore (jo kam ho = ₹10 Cr) apni jeb se lagana padta hai—management fees maaf karke ₹2 Crore adjust karna mana hai [Reg. 10(d)]!"
+        },
+        {
+          id: "aif-q5",
+          tag: "Reg. 13(5) • Tenure Extension",
+          scenario: "Horizon PE Fund (Category II AIF) is nearing the end of its 5-year close-ended tenure. The Manager seeks a 2-year extension. Investors holding 70% of units by value vote in favor of the extension.",
+          question: "Is the 2-year extension valid under Regulation 13(5)?",
+          options: [
+            "No, because 75% consent is required for tenure extension",
+            "Yes, because extension up to 2 years requires approval of at least 2/3rd (66.67%) of unit holders by value, and 70% exceeds 66.67%",
+            "No, because maximum extension allowed is 1 year",
+            "Yes, provided SEBI grants prior approval"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Tenure ko maximum 2 saal badhane ke liye value ke hisaab se 2/3rd (66.67%) investors ki मंजूरी chahiye hoti hai [Reg. 13(5)]. Yahan 70% ne haan bola hai, toh extension bilkul valid hai!"
+        },
+        {
+          id: "aif-q6",
+          tag: "Reg. 15(1)(c) & (d) • Concentration Limits",
+          scenario: "A Category II AIF with ₹200 Cr investable funds invests ₹45 Cr in Startup A, while a Category III AIF with ₹200 Cr investable funds invests ₹30 Cr in Listed Company B.",
+          question: "Evaluate the compliance of both AIFs with Regulation 15 concentration limits.",
+          options: [
+            "Both AIFs are compliant",
+            "Category II AIF is compliant (₹45 Cr is 22.5% ≤ 25% cap), whereas Category III AIF has violated the 10% single-investee cap (₹30 Cr is 15% > 10%)",
+            "Category II AIF is in violation, while Category III is compliant",
+            "Both AIFs have violated the 15% limit"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Category II AIF ek company mein max 25% (₹50 Cr) tak laga sakti hai toh ₹45 Cr valid hai; lekin Category III AIF ek company mein max 10% (₹20 Cr) hi laga sakti hai, isliye ₹30 Cr rule todta hai [Reg. 15]!"
+        },
+        {
+          id: "aif-q7",
+          tag: "Reg. 15(1)(f) • Investment in Associate",
+          scenario: "Manager M of Bharat Infrastructure Fund (Category I AIF) proposes to invest ₹15 Cr into 'InfraBuild Pvt. Ltd.', which is an associate company of the Sponsor. Investors holding 68% by value approve the proposal.",
+          question: "Can Bharat Infrastructure Fund proceed with this investment?",
+          options: [
+            "Yes, because 68% is more than two-thirds",
+            "No, because investment in an associate requires prior approval of at least 75% of investors by value of investment under Reg. 15(1)(f)",
+            "Yes, if the Valuation Committee approves",
+            "No, investment in associates is completely prohibited even with 100% consent"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Apni hi associate company mein paisa lagane ke liye kam se kam 75% investors (by value) ki prior approval zaroori hoti hai [Reg. 15(1)(f)]—68% kaafi nahi hai!"
+        },
+        {
+          id: "aif-q8",
+          tag: "Reg. 16(1)(c) • Temporary Borrowing",
+          scenario: "Silverline VCF (Category I AIF) with investable funds of ₹100 Cr borrows ₹8 Cr from a bank for 20 days to meet temporary operational expenses (its 2nd borrowing in the financial year).",
+          question: "Is this borrowing permissible under Regulation 16(1)(c)?",
+          options: [
+            "No, Category I AIFs cannot borrow even ₹1 under any circumstance",
+            "Yes, because it is within all three limits: ≤30 days (20 days), ≤4 occasions/year (2nd time), and ≤10% of investable funds (₹8 Cr ≤ ₹10 Cr)",
+            "No, because maximum borrowing duration is 15 days",
+            "Only if it is a Category III AIF"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Category I aur II AIFs temporary operational needs ke liye max 30 din, saal mein max 4 baar, aur investable funds ke max 10% tak udhaar le sakte hain—yahan teeno shartein poori ho rahi hain!"
+        },
+        {
+          id: "aif-q9",
+          tag: "Reg. 18(c) • Category III Leverage",
+          scenario: "Delta Quant Hedge Fund (Category III AIF) has a Net Asset Value (NAV) of ₹150 Crores and obtains investor consent in its PPM to employ leverage.",
+          question: "What is the maximum leverage exposure Delta Quant Hedge Fund can take under SEBI rules?",
+          options: [
+            "₹15 Crores (10% of NAV)",
+            "₹300 Crores (2 times / 200% of NAV)",
+            "₹150 Crores (1 time NAV)",
+            "Unlimited leverage once investor consent is obtained"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Category III AIF investor consent ke saath apne NAV ke maximum 2 guna (2x = ₹300 Cr) tak hi leverage le sakti hai [Reg. 18(c)]!"
+        },
+        {
+          id: "aif-q10",
+          tag: "Reg. 19D–19F • Angel Fund Limits",
+          scenario: "SeedSpark Angel Fund (registered under Chapter III-A) has 180 Angel Investors and a corpus of ₹12 Cr. It proposes to invest ₹18 Crores in a 2-year-old SaaS startup.",
+          question: "Identify the regulatory breach in SeedSpark Angel Fund's proposed investment.",
+          options: [
+            "Number of Angel Investors exceeds 100",
+            "Investment in a single startup exceeds the maximum cap of ₹15 Crores under Regulation 19F(2)",
+            "Minimum corpus for Angel Fund is ₹20 Crores",
+            "There is no breach"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Angel Fund ek startup mein minimum ₹25 Lakh aur maximum ₹15 Crore tak hi invest kar sakta hai [Reg. 19F(2)]—₹18 Crore limit se bahar hai!"
+        },
+        {
+          id: "aif-q11",
+          tag: "Reg. 19L • Special Situation Fund (SSF)",
+          scenario: "Phoenix Stressed Asset Fund (an SSF under Chapter III-B) has a corpus of ₹120 Cr and receives a subscription commitment of ₹6 Crores from a SEBI-certified Accredited Investor.",
+          question: "Can Phoenix SSF accept the ₹6 Crores commitment from the Accredited Investor?",
+          options: [
+            "No, because minimum investment in an SSF is ₹10 Crores for all investors",
+            "Yes, because for an Accredited Investor, the minimum investment in an SSF is reduced from ₹10 Crores to ₹5 Crores under Reg. 19L",
+            "No, minimum investment is ₹20 Crores",
+            "Yes, because minimum investment in SSF is ₹1 Crore"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Special Situation Fund (SSF) mein aam investor ke liye minimum limit ₹10 Crore hai, lekin Accredited Investor ke liye yeh limit ghata kar ₹5 Crore rakhi gayi hai [Reg. 19L]!"
+        },
+        {
+          id: "aif-q12",
+          tag: "Reg. 19Q • CDMDF Subscribers",
+          scenario: "A high-net-worth individual (HNI) wishes to invest ₹25 Crores directly into the Corporate Debt Market Development Fund (CDMDF) governed by Chapter III-C.",
+          question: "Can CDMDF allot units to the HNI?",
+          options: [
+            "Yes, since ₹25 Cr exceeds the ₹1 Cr ticket size",
+            "No, because units of CDMDF can ONLY be subscribed by AMCs of Mutual Funds and specified debt-oriented Mutual Fund schemes [Reg. 19Q]",
+            "Yes, if the HNI is an Accredited Investor",
+            "Yes, up to 10% of CDMDF corpus"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: CDMDF ek special backstop fund hai jiske units sirf Mutual Fund AMCs aur specified Debt Mutual Fund schemes hi khareed sakti hain—koi individual ya HNI nahi [Reg. 19Q]!"
+        },
+        {
+          id: "aif-q13",
+          tag: "Reg. 23 • Valuation & NAV Frequency",
+          scenario: "Statement 1: A Category II PE Fund conducts independent valuation once every 6 months. Statement 2: An open-ended Category III AIF discloses its NAV to investors once every quarter.",
+          question: "Which statement complies with Regulation 23?",
+          options: [
+            "Both Statement 1 and Statement 2",
+            "Statement 1 only (Category II requires 6-monthly valuation, whereas an OPEN-ENDED Category III AIF must disclose NAV at least MONTHLY)",
+            "Statement 2 only",
+            "Neither statement"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Category I & II mein har 6 mahine mein valuation hoti hai, aur Category III mein close-ended fund ko quarterly jabki OPEN-ENDED fund ko har mahine (monthly) NAV batana zaroori hai [Reg. 23]!"
+        },
+        {
+          id: "aif-q14",
+          tag: "Reg. 20(11) • Custodian Threshold",
+          scenario: "Emerald Growth Fund (Category II AIF) has a corpus of ₹620 Crores, while Sapphire Alpha Fund (Category III AIF) has a corpus of ₹45 Crores.",
+          question: "Which of these AIFs is required to appoint a SEBI-registered Custodian under Regulation 20(11)?",
+          options: [
+            "Only Emerald Growth Fund (>₹500 Cr corpus)",
+            "Both Emerald Growth Fund (Cat II > ₹500 Cr) and Sapphire Alpha Fund (ALL Category III AIFs require a Custodian regardless of corpus)",
+            "Only Sapphire Alpha Fund",
+            "Neither fund"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: SEBI-registered Custodian rakhna SAARI Category III AIFs ke liye compulsory hai (chahe corpus kitna bhi chhota ho), aur Category I & II mein jab corpus ₹500 Crore se zyada ho tab compulsory hota hai [Reg. 20(11)]!"
+        },
+        {
+          id: "aif-q15",
+          tag: "Reg. 27 & Master Circular • PPM Audit & Records",
+          scenario: "A Category II AIF has 4 institutional investors, each having committed ₹80 Crores, and all 4 investors give a written waiver from Annual PPM Audit. After 6 years, the AIF is wound up.",
+          question: "What is the compliance position regarding (i) Annual PPM Audit and (ii) Preservation of books of account?",
+          options: [
+            "PPM Audit is still mandatory; records preserved for 3 years",
+            "PPM Audit is exempted (each investor ≥₹70 Cr + written waiver), AND books of account must be preserved for at least 5 years AFTER winding up [Reg. 27]",
+            "PPM Audit is exempted; records can be destroyed immediately on winding up",
+            "PPM Audit is mandatory; records preserved for 8 years"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Jab har investor ne kam se kam ₹70 Crore commit kiya ho aur written waiver de diya ho toh Annual PPM Audit se chhoot mil jaati hai; aur AIF wind up hone ke baad bhi records kam se kam 5 saal tak sambhal kar rakhne padte hain [Reg. 27]!"
+        }
+      ];
+
+      /* =========================================================================
+         HELPER & RENDER FUNCTIONS
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateHeaderStats() {
+        const pill = document.getElementById("statsPill");
+        const fill = document.getElementById("headerProgressFill");
+        const label = document.getElementById("headerProgressLabel");
+        const pct = Math.round((state.reviewedCards.length / cardsData.length) * 100);
+
+        if (pill) {
+          pill.innerHTML =
+            '<span class="studied-count">✓ ' +
+            state.reviewedCards.length +
+            "/" +
+            cardsData.length +
+            ' Reviewed</span><span>•</span><span class="star-count">★ ' +
+            state.starredCards.length +
+            ' Starred</span><span>•</span><span class="fc-count">🗂️ ' +
+            state.masteredFlashcards.length +
+            "/" +
+            flashcardsData.length +
+            ' Mastered</span><span>•</span><span>MCQ ' +
+            state.mcqScore +
+            "/" +
+            quizData.length +
+            "</span>";
+        }
+        if (fill) fill.style.width = pct + "%";
+        if (label) label.textContent = pct + "% Reviewed";
+      }
+
+      function getFilteredCards() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+        return cardsData.filter(function (item) {
+          const matchChapter = activeChapter === "ALL" || item.chapter === activeChapter;
+          const matchStar = activeTab !== "STARRED" || state.starredCards.indexOf(item.id) !== -1;
+          const matchUnreviewed =
+            activeTab !== "CARDS" || !state.unreviewedOnly || state.reviewedCards.indexOf(item.id) === -1;
+
+          const corpus = (
+            item.regBadge +
+            " " +
+            item.chapterTag +
+            " " +
+            item.title +
+            " " +
+            item.statutoryText +
+            " " +
+            item.bullets.join(" ") +
+            " " +
+            item.hinglishExample +
+            " " +
+            item.csTrap
+          ).toLowerCase();
+          const matchSearch = !query || corpus.indexOf(query) !== -1;
+          return matchChapter && matchStar && matchUnreviewed && matchSearch;
+        });
+      }
+
+      function toggleStar(id) {
+        const idx = state.starredCards.indexOf(id);
+        if (idx !== -1) state.starredCards.splice(idx, 1);
+        else state.starredCards.push(id);
+        saveState();
+        render();
+      }
+
+      function clearAllStars() {
+        state.starredCards = [];
+        saveState();
+        render();
+      }
+
+      function toggleReviewed(id) {
+        const idx = state.reviewedCards.indexOf(id);
+        if (idx !== -1) state.reviewedCards.splice(idx, 1);
+        else state.reviewedCards.push(id);
+        saveState();
+        render();
+      }
+
+      function toggleFlashcardMastered(id) {
+        const idx = state.masteredFlashcards.indexOf(id);
+        if (idx !== -1) state.masteredFlashcards.splice(idx, 1);
+        else state.masteredFlashcards.push(id);
+        saveState();
+        render();
+      }
+
+      function toggleCollapse(id) {
+        const idx = state.collapsedCards.indexOf(id);
+        if (idx !== -1) state.collapsedCards.splice(idx, 1);
+        else state.collapsedCards.push(id);
+        saveState();
+        render();
+      }
+
+      function expandAllCards() {
+        state.collapsedCards = [];
+        saveState();
+        render();
+      }
+
+      function collapseAllCards() {
+        state.collapsedCards = cardsData.map(function (c) {
+          return c.id;
+        });
+        saveState();
+        render();
+      }
+
+      function answerQuiz(qId, chosenIndex, correctIndex) {
+        if (state.mcqAnswered[qId] !== undefined) return;
+        state.mcqAnswered[qId] = chosenIndex;
+        if (chosenIndex === correctIndex) state.mcqScore += 1;
+        saveState();
+        render();
+      }
+
+      function resetQuiz() {
+        state.mcqAnswered = {};
+        state.mcqScore = 0;
+        saveState();
+        render();
+      }
+
+      function setTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        render();
+      }
+
+      function renderCardHtml(item, allowCollapse) {
+        const starred = state.starredCards.indexOf(item.id) !== -1;
+        const reviewed = state.reviewedCards.indexOf(item.id) !== -1;
+        const isCollapsed = allowCollapse && state.collapsedCards.indexOf(item.id) !== -1;
+
+        return (
+          '<article class="study-card ' +
+          (starred ? "is-starred " : "") +
+          (reviewed ? "is-mastered" : "") +
+          '">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(item.regBadge) +
+          "</span>" +
+          '<span class="chapter-badge">' +
+          escapeHtml(item.chapterTag) +
+          "</span>" +
+          (reviewed ? '<span class="mastered-badge">✓ Reviewed</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(item.title) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (reviewed ? "mastered" : "") +
+          '" data-master-id="' +
+          escapeHtml(item.id) +
+          '" title="Mark / Unmark as Reviewed">' +
+          (reviewed ? "✓" : "○") +
+          "</button>" +
+          '<button type="button" class="star-btn ' +
+          (starred ? "starred" : "") +
+          '" data-star-id="' +
+          escapeHtml(item.id) +
+          '" title="Star / Unstar for Revision">★</button>' +
+          "</div>" +
+          "</div>" +
+          '<p class="statutory-text">' +
+          escapeHtml(item.statutoryText) +
+          "</p>" +
+          (allowCollapse
+            ? '<button type="button" class="toggle-details-btn" data-collapse-id="' +
+              escapeHtml(item.id) +
+              '">' +
+              (isCollapsed ? "▸ Expand Rules, Easy Hinglish Example & Exam Trap" : "▾ Collapse Details") +
+              "</button>"
+            : "") +
+          '<div class="collapsible-body ' +
+          (isCollapsed ? "collapsed" : "") +
+          '">' +
+          '<div class="section-label">Detailed Statutory Rules &amp; Provisions</div>' +
+          '<ul class="detail-list">' +
+          item.bullets
+            .map(function (b) {
+              return "<li>" + b + "</li>";
+            })
+            .join("") +
+          "</ul>" +
+          '<div class="hinglish-box">' +
+          '<div class="hinglish-box-title">💡 Easy Hinglish Example</div>' +
+          escapeHtml(item.hinglishExample) +
+          "</div>" +
+          '<div class="cs-trap-box"><strong>⚠️ CS Exam &amp; Practical Trap:</strong> ' +
+          escapeHtml(item.csTrap) +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function getFlashcardDeck() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const filtered = flashcardsData.filter(function (fc) {
+          if (!query) return true;
+          return (fc.badge + " " + fc.question + " " + fc.answer).toLowerCase().indexOf(query) !== -1;
+        });
+
+        if (!state.shuffledOrder || !state.shuffledOrder.length) return filtered;
+        const map = {};
+        filtered.forEach(function (c) {
+          map[c.id] = c;
+        });
+        const ordered = [];
+        state.shuffledOrder.forEach(function (id) {
+          if (map[id]) {
+            ordered.push(map[id]);
+            delete map[id];
+          }
+        });
+        Object.keys(map).forEach(function (id) {
+          ordered.push(map[id]);
+        });
+        return ordered;
+      }
+
+      function renderSlides() {
+        const deck = getFlashcardDeck();
+        if (!deck.length) {
+          return '<div class="empty-state">No flashcards match your current search filter.</div>';
+        }
+        if (state.slideIndex >= deck.length) state.slideIndex = 0;
+        if (state.slideIndex < 0) state.slideIndex = deck.length - 1;
+        const current = deck[state.slideIndex];
+        const isMastered = state.masteredFlashcards.indexOf(current.id) !== -1;
+        const pct = Math.round(((state.slideIndex + 1) / deck.length) * 100);
+
+        const bodyHtml = state.slideRevealed
+          ? '<div class="hinglish-box" style="margin-top:14px;">' +
+            '<div class="hinglish-box-title">✓ Statutory Answer &amp; AIF Rule</div>' +
+            escapeHtml(current.answer) +
+            "</div>"
+          : '<div class="flashcard-recall-mask">' +
+            '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Active Recall Mode: Recall the exact Regulation, threshold, tenure, or consent rule before flipping!</div>' +
+            '<button type="button" class="reveal-btn" id="revealSlideBtn">Flip Card / Reveal Answer</button>' +
+            "</div>";
+
+        return (
+          '<div class="slide-shell">' +
+          "<div>" +
+          '<div class="slide-top-toolbar">' +
+          '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Active Recall Deck (' +
+          deck.length +
+          ' Cards • <span style="color:var(--green);">' +
+          state.masteredFlashcards.length +
+          " Mastered</span>)</span>" +
+          '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="reset-btn" id="shuffleDeckBtn">⇄ Shuffle Deck</button>' +
+          (state.shuffledOrder ? '<button type="button" class="reset-btn" id="resetOrderBtn">Reset Order</button>' : "") +
+          "</div>" +
+          "</div>" +
+          '<div class="slide-progress-bar"><div class="slide-progress-fill" style="width:' +
+          pct +
+          '%"></div></div>' +
+          '<div class="flashcard-flip-stage">' +
+          '<article class="study-card flashcard-inner ' +
+          (isMastered ? "is-mastered" : "") +
+          '" style="margin-bottom:0;">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(current.badge) +
+          "</span>" +
+          (isMastered ? '<span class="mastered-badge">✓ Mastered</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title" style="font-size:1.05rem;">' +
+          escapeHtml(current.question) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (isMastered ? "mastered" : "") +
+          '" data-fc-master-id="' +
+          escapeHtml(current.id) +
+          '" title="Toggle Mastered">' +
+          (isMastered ? "✓ Mastered" : "Mark Mastered") +
+          "</button>" +
+          "</div>" +
+          "</div>" +
+          bodyHtml +
+          "</article>" +
+          "</div>" +
+          "</div>" +
+          '<div class="slide-controls">' +
+          '<button type="button" class="slide-nav-btn" id="prevSlideBtn" ' +
+          (state.slideIndex === 0 ? "disabled" : "") +
+          ">← Previous</button>" +
+          '<div class="slide-counter">Card ' +
+          (state.slideIndex + 1) +
+          " of " +
+          deck.length +
+          "</div>" +
+          '<button type="button" class="slide-nav-btn primary" id="nextSlideBtn" ' +
+          (state.slideIndex === deck.length - 1 ? "disabled" : "") +
+          ">Next →</button>" +
+          "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderMatrix() {
+        const m1 = matrix1Categories
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.parameter) +
+              "</strong></td><td>" +
+              escapeHtml(r.cat1) +
+              "</td><td>" +
+              escapeHtml(r.cat2) +
+              "</td><td>" +
+              escapeHtml(r.cat3) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m2 = matrix2Thresholds
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.fundType) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.minCorpus) +
+              "</strong></td><td>" +
+              escapeHtml(r.minInvestor) +
+              "</td><td><strong>" +
+              escapeHtml(r.sponsorInterest) +
+              "</strong></td><td>" +
+              escapeHtml(r.maxInvestors) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m3 = matrix3TenureValuation
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.provision) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.requirement) +
+              "</strong></td><td>" +
+              escapeHtml(r.authorityConsent) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m4 = matrix4ComplianceTimelines
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.item) +
+              "</strong></td><td>" +
+              escapeHtml(r.rule) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        return (
+          '<div class="matrix-section-title">Table 1: Category I vs. Category II vs. Category III AIFs</div>' +
+          '<div class="table-container"><table><thead><tr><th>Parameter</th><th>Category I AIF</th><th>Category II AIF</th><th>Category III AIF</th></tr></thead><tbody>' +
+          m1 +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">Table 2: Corpus, Ticket Size, Sponsor Continuing Interest &amp; Investor Caps</div>' +
+          '<div class="table-container"><table><thead><tr><th>Fund Type</th><th>Min Corpus</th><th>Min Investor Ticket</th><th>Sponsor Continuing Interest</th><th>Max Investors / Notes</th></tr></thead><tbody>' +
+          m2 +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">Table 3: Tenure, Extension, Lock-In &amp; Valuation Frequency</div>' +
+          '<div class="table-container"><table><thead><tr><th>Provision</th><th>Statutory Rule / Frequency</th><th>Investor Consent / Special Condition</th></tr></thead><tbody>' +
+          m3 +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">Table 4: Key Statutory Forms, Approvals &amp; Compliance Timelines</div>' +
+          '<div class="table-container"><table><thead><tr><th>Compliance / Filing Item</th><th>Statutory Timeline &amp; Requirement</th></tr></thead><tbody>' +
+          m4 +
+          "</tbody></table></div>"
+        );
+      }
+
+      function renderQuiz() {
+        const answeredCount = Object.keys(state.mcqAnswered).length;
+        const headerHtml =
+          '<div class="quiz-banner">' +
+          "<div><strong>CS Professional AIF Scenario Quiz:</strong> " +
+          state.mcqScore +
+          " / " +
+          quizData.length +
+          " Correct (" +
+          answeredCount +
+          " of " +
+          quizData.length +
+          " attempted)</div>" +
+          '<button type="button" class="reset-btn danger" id="resetQuizBtn">Reset Quiz Progress</button>' +
+          "</div>";
+
+        const cardsHtml = quizData
+          .map(function (q, idx) {
+            const chosen = state.mcqAnswered[q.id];
+            const optionsHtml = q.options
+              .map(function (opt, optIdx) {
+                let cls = "option-btn";
+                if (chosen !== undefined) {
+                  if (optIdx === q.correct) cls += " correct";
+                  else if (optIdx === chosen) cls += " wrong";
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" data-qid="' +
+                  escapeHtml(q.id) +
+                  '" data-opt="' +
+                  optIdx +
+                  '" data-ans="' +
+                  q.correct +
+                  '" ' +
+                  (chosen !== undefined ? "disabled" : "") +
+                  ">" +
+                  String.fromCharCode(65 + optIdx) +
+                  ". " +
+                  escapeHtml(opt) +
+                  "</button>"
+                );
+              })
+              .join("");
+
+            return (
+              '<article class="study-card">' +
+              '<div class="badge-row"><span class="reg-badge">Caselet ' +
+              (idx + 1) +
+              " of " +
+              quizData.length +
+              '</span><span class="chapter-badge">' +
+              escapeHtml(q.tag) +
+              "</span></div>" +
+              '<div class="scenario-box"><strong>Facts / Scenario:</strong> ' +
+              escapeHtml(q.scenario) +
+              "</div>" +
+              '<div class="quiz-question">' +
+              escapeHtml(q.question) +
+              "</div>" +
+              optionsHtml +
+              (chosen !== undefined ? '<div class="explanation-box">' + escapeHtml(q.explanation) + "</div>" : "") +
+              "</article>"
+            );
+          })
+          .join("");
+
+        return headerHtml + cardsHtml;
+      }
+
+      function render() {
+        const main = document.getElementById("appMain");
+        if (!main) return;
+
+        if (activeTab === "MATRIX") {
+          main.innerHTML = renderMatrix();
+          return;
+        }
+
+        if (activeTab === "QUIZ") {
+          main.innerHTML = renderQuiz();
+          const resetBtn = document.getElementById("resetQuizBtn");
+          if (resetBtn) resetBtn.addEventListener("click", resetQuiz);
+          main.querySelectorAll(".option-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              answerQuiz(
+                btn.getAttribute("data-qid"),
+                parseInt(btn.getAttribute("data-opt"), 10),
+                parseInt(btn.getAttribute("data-ans"), 10)
+              );
+            });
+          });
+          return;
+        }
+
+        if (activeTab === "SLIDES") {
+          main.innerHTML = renderSlides();
+          const revealBtn = document.getElementById("revealSlideBtn");
+          const prevBtn = document.getElementById("prevSlideBtn");
+          const nextBtn = document.getElementById("nextSlideBtn");
+          const shuffleBtn = document.getElementById("shuffleDeckBtn");
+          const resetOrderBtn = document.getElementById("resetOrderBtn");
+
+          if (revealBtn) {
+            revealBtn.addEventListener("click", function () {
+              state.slideRevealed = true;
+              saveState();
+              render();
+            });
+          }
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              if (state.slideIndex > 0) {
+                state.slideIndex -= 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              const deck = getFlashcardDeck();
+              if (state.slideIndex < deck.length - 1) {
+                state.slideIndex += 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (shuffleBtn) {
+            shuffleBtn.addEventListener("click", function () {
+              const ids = flashcardsData.map(function (c) {
+                return c.id;
+              });
+              for (let i = ids.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = ids[i];
+                ids[i] = ids[j];
+                ids[j] = tmp;
+              }
+              state.shuffledOrder = ids;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          if (resetOrderBtn) {
+            resetOrderBtn.addEventListener("click", function () {
+              state.shuffledOrder = null;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          main.querySelectorAll("[data-fc-master-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-fc-master-id");
+              if (id) toggleFlashcardMastered(id);
+            });
+          });
+          return;
+        }
+
+        const filtered = getFilteredCards();
+
+        if (!filtered.length) {
+          main.innerHTML =
+            '<div class="empty-state">' +
+            (activeTab === "STARRED"
+              ? "No starred AIF cards yet. Tap ★ on any card to bookmark it for quick revision."
+              : "No matching AIF regulations or Hinglish examples found for your current search/filter.") +
+            "</div>";
+          return;
+        }
+
+        const barHtml =
+          activeTab === "STARRED"
+            ? '<div class="result-bar"><span>★ ' +
+              filtered.length +
+              ' Starred AIF Cards</span><div class="toolbar-actions"><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button><button type="button" class="reset-btn danger" id="clearStarsBtn">Clear All Stars</button></div></div>'
+            : '<div class="result-bar"><span>Showing ' +
+              filtered.length +
+              " of " +
+              cardsData.length +
+              ' AIF Study Cards</span><div class="toolbar-actions"><button type="button" class="reset-btn ' +
+              (state.unreviewedOnly ? "active-filter" : "") +
+              '" id="toggleUnreviewedBtn">' +
+              (state.unreviewedOnly ? "✓ Showing Unreviewed Only" : "Unreviewed Only") +
+              '</button><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button></div></div>';
+
+        main.innerHTML =
+          barHtml +
+          filtered
+            .map(function (item) {
+              return renderCardHtml(item, true);
+            })
+            .join("");
+
+        const clearStarsBtn = document.getElementById("clearStarsBtn");
+        const expandAllBtn = document.getElementById("expandAllBtn");
+        const collapseAllBtn = document.getElementById("collapseAllBtn");
+        const toggleUnreviewedBtn = document.getElementById("toggleUnreviewedBtn");
+
+        if (clearStarsBtn) clearStarsBtn.addEventListener("click", clearAllStars);
+        if (expandAllBtn) expandAllBtn.addEventListener("click", expandAllCards);
+        if (collapseAllBtn) collapseAllBtn.addEventListener("click", collapseAllCards);
+        if (toggleUnreviewedBtn) {
+          toggleUnreviewedBtn.addEventListener("click", function () {
+            state.unreviewedOnly = !state.unreviewedOnly;
+            saveState();
+            render();
+          });
+        }
+
+        main.querySelectorAll(".star-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-star-id");
+            if (id) toggleStar(id);
+          });
+        });
+
+        main.querySelectorAll(".master-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-master-id");
+            if (id) toggleReviewed(id);
+          });
+        });
+
+        main.querySelectorAll(".toggle-details-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-collapse-id");
+            if (id) toggleCollapse(id);
+          });
+        });
+      }
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.getElementById("chapterSelect").addEventListener("change", function (e) {
+        activeChapter = e.target.value;
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (activeTab !== "SLIDES") return;
+        const deck = getFlashcardDeck();
+        if (!deck.length) return;
+        if (e.key === "ArrowRight" && state.slideIndex < deck.length - 1) {
+          state.slideIndex += 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.slideIndex > 0) {
+          state.slideIndex -= 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        }
+      });
+
+      updateHeaderStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
